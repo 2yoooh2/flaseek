@@ -295,6 +295,21 @@
   background: var(--charcoal);
 }
 
+/* 베스트 6개: PC·작은 PC·태블릿 3열 × 2줄 (모바일 2열 × 3줄)
+   PC 카드 폭 (1200 - 20 × 2) / 3 ≈ 387px */
+.best__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* SET 탭 TIP 카드: 3열이라 SET 카드 3개 아래 한 줄 전체, 가로 배치 */
+.best__grid .tip-card {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-20);
+}
+.best__grid .tip-card .btn-pill { flex-shrink: 0; margin-top: 0; }
+
+/* 숨김은 항상 우선 (위 .tip-card 규칙보다 뒤에 둠) */
 .best__grid [hidden] { display: none; }
 
 /* =========================================================
@@ -428,7 +443,7 @@
   .hero-winter__text { position: relative; z-index: 1; }
   .hero-winter__photos {
     position: absolute;
-    top: var(--sp-40);
+    top: var(--sp-80); /* 배경 안내 문구와 겹치지 않게 */
     right: 0;
   }
   .hero-winter__photos .media { width: 150px; } /* 2:3 → 150 × 225 */
@@ -503,7 +518,18 @@
   }
   .set-sale__arrow[aria-disabled="true"]:focus-visible { opacity: 0.3; }
 
-  .tip-card { padding: var(--sp-20); }
+  /* TIP 카드: 다시 세로 배치 (문구 → 버튼) */
+  .best__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .tip-card,
+  .best__grid .tip-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: var(--sp-20);
+  }
+  .tip-card .btn-pill,
+  .best__grid .tip-card .btn-pill { margin-top: var(--sp-20); }
 
   /* 베스트 탭: 넘치면 가로 스크롤, 누르는 영역 44 */
   .tabs {

@@ -58,6 +58,21 @@
     });
   }
 
+  /* 카테고리 메뉴(1023px 이하 가로 스크롤): 더 넘길 메뉴가 있으면 오른쪽 그라데이션 표시 */
+  const gnb = document.querySelector('.gnb');
+  const gnbList = gnb && gnb.querySelector('.gnb__list');
+  if (gnbList) {
+    const updateGnbFade = () => {
+      const max = gnbList.scrollWidth - gnbList.clientWidth;
+      gnb.classList.toggle('has-more', gnbList.scrollLeft < max - 1);
+    };
+    gnbList.addEventListener('scroll', updateGnbFade, { passive: true });
+    window.addEventListener('resize', updateGnbFade);
+    // 웹폰트 적용 후 메뉴 폭이 바뀌므로 한 번 더 계산
+    if (document.fonts) document.fonts.ready.then(updateGnbFade);
+    updateGnbFade();
+  }
+
   /* 모바일 SET 특가 가로 스크롤: 좌우 화살표로 카드 1장씩 이동, 끝에 닿으면 해당 화살표 숨김 */
   const setCards = document.getElementById('setSaleCards');
   const setPrev = document.querySelector('.set-sale__prev');
@@ -123,7 +138,7 @@
   }
 
   /* ---------- 3. 베스트 탭 필터 ----------
-     - 전체: SET 전용 카드(data-category="set")를 제외한 기본 4개
+     - 전체: SET 전용 카드(data-category="set")를 제외한 기본 6개
      - 그 외: data-category에 해당 값이 있는 카드만 */
   const tabList = document.querySelector('.best .tabs');
   const panel = document.getElementById('bestPanel');

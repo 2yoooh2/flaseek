@@ -461,6 +461,22 @@ del { text-decoration: line-through; }
   .gnb__list::-webkit-scrollbar { display: none; }
   .gnb__list li { flex-shrink: 0; }
   .gnb__list a { white-space: nowrap; }
+
+  /* 오른쪽 끝 흰색 그라데이션: 더 넘길 메뉴가 있을 때만 (JS가 .has-more 토글) */
+  .gnb { position: relative; }
+  .gnb::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: var(--sp-20); /* .inner 양옆 여백 20 → 메뉴 목록 오른쪽 끝에 맞춤 */
+    bottom: 0;
+    width: var(--sp-40);
+    background: linear-gradient(to right, rgba(255, 255, 255, 0), var(--white));
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur-fast) var(--ease);
+  }
+  .gnb.has-more::after { opacity: 1; }
 }
 
 /* ---------- 모바일 ---------- */
