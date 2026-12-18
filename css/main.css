@@ -1,0 +1,526 @@
+/* =========================================================
+   FLASEEK Main (PC)
+   - 히어로, 바로가기, SET 특가, 베스트, 체형별 후기
+   ========================================================= */
+
+/* ---------- AOS: 아래에서 살짝(30px)만 올라오도록 기본값(100px) 완화 ---------- */
+[data-aos="fade-up"][data-aos="fade-up"] { transform: translate3d(0, 30px, 0); }
+
+/* =========================================================
+   Hero
+   ========================================================= */
+.hero {
+  --hero-model-w: 512px; /* 슬라이드 2 인물 사진 폭 (4:5, 높이 640 기준) */
+  position: relative;
+  height: 640px;
+  overflow: hidden;
+}
+.hero .swiper-slide {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  container-type: inline-size; /* 슬라이드 2 인물 사진 위치 계산용 */
+}
+
+/* 배경 이미지 자리 */
+.hero__bg {
+  position: absolute;
+  inset: 0;
+}
+.hero__bg > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero__bg-note {
+  display: block;
+  padding-top: var(--sp-30);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+}
+
+.hero__inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+/* ---------- Slide 1 : Winter Line ---------- */
+.hero-winter {
+  background: color-mix(in srgb, var(--charcoal) 75%, var(--white));
+  color: var(--white);
+}
+.hero-winter .hero__bg-note { color: rgba(255, 255, 255, 0.55); }
+.hero-winter .hero__inner { justify-content: space-between; gap: var(--sp-40); }
+
+.hero-winter__brand {
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-wide);
+}
+.hero-winter__title {
+  margin-top: var(--sp-25);
+  font-family: var(--font-en);
+  font-size: var(--fs-display-1);
+  line-height: var(--lh-display-1);
+  font-weight: var(--fw-regular);
+  letter-spacing: 0;
+}
+.hero-winter__en {
+  margin-top: var(--sp-25);
+  font-size: var(--fs-sub);
+  line-height: var(--lh-sub);
+  letter-spacing: var(--ls-label);
+  color: rgba(255, 255, 255, 0.75);
+}
+.hero-winter__copy {
+  margin-top: var(--sp-5);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+}
+.hero-winter__badge {
+  display: inline-block;
+  margin-top: var(--sp-30);
+  padding: var(--sp-10) var(--sp-20);
+  border-radius: var(--radius-pill);
+  background: var(--brand-pink);
+  color: var(--charcoal); /* 핑크 위 글씨는 항상 차콜 */
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-bold);
+}
+
+.hero-winter__photos {
+  display: flex;
+  gap: var(--sp-20);
+  flex-shrink: 0;
+}
+.hero-winter__photos .media { width: 280px; } /* 2:3 → 280 × 420 */
+
+/* ---------- Slide 2 : SET SALE ---------- */
+.hero-set {
+  background: var(--gray-bg);
+  color: var(--charcoal);
+}
+.hero-set .hero__bg-note { color: var(--text-muted); }
+
+/* 오른쪽 끝까지 붙는 세로 인물 사진 (PC 4:5, 높이 640 → 폭 512) */
+.hero-set__model {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--hero-model-w);
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.hero-set__collage {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-20);
+  flex: 0 1 420px; /* 정사각 200 × 2 + 20 */
+  min-width: 0;
+}
+
+/* 콜라주와 인물 사진 사이 남는 공간의 가운데에 텍스트 배치
+   padding-right = 인물 사진(512) 중 콘텐츠 영역을 침범하는 만큼 */
+.hero-set__text-area {
+  display: flex;
+  justify-content: center;
+  flex: 1 0 auto;
+  padding-left: var(--sp-40);
+  padding-right: calc(var(--hero-model-w) - max(20px, (100cqw - var(--content-width)) / 2));
+}
+.hero-set__eyebrow {
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  color: var(--text-sub);
+}
+.hero-set__title {
+  margin-top: var(--sp-15);
+  font-family: var(--font-en);
+  font-size: var(--fs-display-2);
+  line-height: var(--lh-display-2);
+  font-weight: var(--fw-regular);
+  letter-spacing: 0;
+}
+.hero-set__rule {
+  width: 40px;
+  height: 1px;
+  margin: var(--sp-25) 0;
+  border: 0;
+  background: var(--charcoal);
+}
+.hero-set__offer {
+  font-family: var(--font-en);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-style: italic;
+  letter-spacing: 0;
+}
+
+/* ---------- Hero controls : ‹ 1 / 2 › ---------- */
+.hero__controls {
+  position: absolute;
+  bottom: var(--sp-30);
+  left: 50%;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-5);
+  padding: var(--sp-5);
+  border-radius: var(--radius-pill);
+  background: rgba(34, 34, 34, 0.55);
+  color: var(--white);
+  transform: translateX(-50%);
+}
+.hero__arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: var(--white);
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.hero__arrow:hover { background: rgba(255, 255, 255, 0.2); }
+.hero__arrow:focus-visible { outline-color: var(--white); }
+
+.hero .hero__pagination {
+  position: static;
+  width: auto;
+  min-width: 40px;
+  font-size: var(--fs-sub);
+  line-height: var(--lh-sub);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0;
+  text-align: center;
+}
+
+/* =========================================================
+   Quick links
+   ========================================================= */
+/* 다음 SET 특가 섹션의 위 여백(60)만 남기기 위해 아래 여백 제거 */
+.quick { padding-bottom: 0; }
+
+.quick__list {
+  display: flex;
+  justify-content: center;
+  gap: var(--sp-50);
+}
+.quick__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-10);
+  font-size: var(--fs-sub);
+  line-height: var(--lh-sub);
+  font-weight: var(--fw-medium);
+}
+.quick__icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  transition: transform var(--dur-fast) var(--ease);
+}
+.quick__icon .ph { border-radius: 50%; }
+.quick__icon--point .ph { background: var(--brand-pink-tint); color: var(--brand-pink-strong); }
+.quick__link:hover .quick__icon { transform: translateY(-4px); }
+
+/* =========================================================
+   SET 특가 – 카드 3개 + 안내 카드
+   ========================================================= */
+/* PC~태블릿: ul을 없는 것처럼 처리해 카드가 바깥 그리드에 바로 들어감 */
+.set-sale__scroller,
+.set-sale__cards { display: contents; }
+.set-sale__arrow { display: none; } /* 모바일에서만 보임 */
+
+.tip-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: var(--sp-30);
+  border-radius: var(--radius-sm);
+  background: var(--brand-pink-tint);
+}
+.tip-card__label { color: var(--brand-pink-strong); }
+.tip-card__title {
+  margin-top: var(--sp-10);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  font-weight: var(--fw-bold);
+}
+.tip-card__desc {
+  margin-top: var(--sp-10);
+  font-size: var(--fs-sub);
+  line-height: var(--lh-sub);
+  color: var(--text-sub);
+}
+.tip-card .btn-pill { margin-top: var(--sp-20); }
+.tip-card__text { display: flex; flex-direction: column; align-items: flex-start; }
+
+/* =========================================================
+   베스트 – 탭
+   ========================================================= */
+.tabs {
+  display: flex;
+  gap: var(--sp-30);
+  margin-bottom: var(--sp-25);
+  border-bottom: 1px solid var(--line);
+}
+.tabs__btn {
+  position: relative;
+  padding-bottom: var(--sp-10);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-sub);
+  transition: color var(--dur-fast) var(--ease);
+}
+.tabs__btn:hover { color: var(--charcoal); }
+.tabs__btn[aria-selected="true"] {
+  color: var(--charcoal);
+  font-weight: var(--fw-bold);
+}
+.tabs__btn[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px; /* 아래 1px 선 위에 겹치기 */
+  left: 0;
+  height: 2px;
+  background: var(--charcoal);
+}
+
+.best__grid [hidden] { display: none; }
+
+/* =========================================================
+   체형별 후기
+   ========================================================= */
+.review { background: var(--gray-bg); }
+
+.review__inner {
+  display: grid;
+  grid-template-columns: 300px 1fr 1fr 120px;
+  align-items: center;
+  gap: var(--sp-30);
+}
+.review__intro .sec-head__title { margin-bottom: var(--sp-10); }
+.review__lead {
+  font-size: var(--fs-sub);
+  line-height: var(--lh-sub);
+  color: var(--text-sub);
+}
+.review__chips {
+  display: flex;
+  gap: var(--sp-10);
+  margin-top: var(--sp-20);
+}
+
+.review__cards { display: contents; }
+
+.review-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-10);
+  height: 100%;
+  padding: var(--sp-20);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--white);
+}
+.review-card__stars {
+  font-size: var(--fs-sub);
+  line-height: var(--lh-sub);
+  letter-spacing: 0.1em;
+  color: var(--brand-pink-strong);
+}
+.review-card__text {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+.review-card__photos {
+  display: flex;
+  gap: var(--sp-10);
+  margin-top: auto;
+}
+.review-card__photos .media { width: 80px; }
+
+.review__more {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-bold);
+}
+.review__more:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* =========================================================
+   Responsive
+   - 작은 PC 1239px 이하 / 태블릿 1023px 이하 / 모바일 767px 이하
+   ========================================================= */
+
+/* ---------- 작은 PC ---------- */
+@media (max-width: 1239px) {
+  /* 콜라주가 줄어드는 구간: 텍스트가 인물 사진에 붙지 않게 20 띄움
+     (이 구간은 양옆 여백이 항상 20 → 사진이 콘텐츠를 침범하는 폭(모델 - 20) + 간격 20 = 모델 폭) */
+  .hero-set__text-area { padding-right: var(--hero-model-w); }
+}
+
+/* ---------- 태블릿 ---------- */
+@media (max-width: 1023px) {
+  /* Hero */
+  .hero {
+    --hero-model-w: 240px;
+    height: 560px;
+  }
+  .hero-winter .hero__inner { gap: var(--sp-20); }
+  .hero-winter__photos .media { width: 200px; } /* 2:3 → 200 × 300 */
+
+  .hero-set__collage {
+    flex: 0 0 300px; /* 정사각 140 × 2 + 20 */
+  }
+  .hero-set__text-area {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-left: var(--sp-20);
+  }
+
+  /* 바로가기: 한 줄 6개 */
+  .quick__list { gap: var(--sp-30); }
+
+  /* SET 특가 / 베스트 SET 탭: TIP 카드는 한 줄 전체, 가로 배치 */
+  .tip-card {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--sp-20);
+  }
+  .tip-card .btn-pill { flex-shrink: 0; margin-top: 0; }
+
+  /* 체형별 후기: 소개 → 카드 2열 → 전체 보기(오른쪽) */
+  .review__inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: var(--sp-25) var(--sp-20);
+  }
+  .review__intro,
+  .review__more { grid-column: 1 / -1; }
+  .review__more { justify-self: end; }
+  .review__more br { display: none; }
+}
+
+/* ---------- 모바일 ---------- */
+@media (max-width: 767px) {
+  /* Hero 공통: 텍스트는 아래쪽, 컨트롤(아래 가운데)과 겹치지 않게 아래 여백 */
+  .hero .hero__inner {
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: stretch;
+    padding-bottom: calc(var(--sp-80) + var(--sp-20));
+  }
+  .hero__arrow { width: 44px; height: 44px; }
+
+  /* 슬라이드 1: 사진 카드 1장(2:3, 150px)만 오른쪽 위에 겹침 */
+  .hero-winter__text { position: relative; z-index: 1; }
+  .hero-winter__photos {
+    position: absolute;
+    top: var(--sp-40);
+    right: 0;
+  }
+  .hero-winter__photos .media { width: 150px; } /* 2:3 → 150 × 225 */
+  .hero-winter__photos .media + .media { display: none; }
+
+  /* 슬라이드 2: 콜라주 숨김, 인물 사진 배경처럼 꽉 채움, 텍스트는 흰색 반투명 박스 */
+  .hero-set__collage { display: none; }
+  .hero-set__model { width: 100%; }
+  .hero-set__text-area {
+    flex: 0 0 auto;
+    justify-content: flex-start;
+    padding: var(--sp-25);
+    background: rgba(255, 255, 255, 0.9);
+  }
+  .hero-set__title { margin-top: var(--sp-10); }
+  .hero-set__rule { margin: var(--sp-15) 0; }
+
+  /* 바로가기: 3 × 2 그리드 */
+  .quick__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-25) var(--sp-20);
+  }
+  .quick__icon { width: 70px; height: 70px; }
+
+  /* SET 특가: 카드 3개는 가로 스크롤 한 줄, TIP은 그 아래 */
+  .set-sale__grid { grid-template-columns: minmax(0, 1fr); }
+  .set-sale__cards {
+    position: relative; /* 카드 안 .sr-only(absolute)가 스크롤 영역 밖으로 새어 가로 스크롤을 만들지 않게 */
+    display: flex;
+    gap: var(--sp-15);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .set-sale__cards::-webkit-scrollbar { display: none; }
+  .set-sale__cards > .card {
+    flex: 0 0 45%;
+    scroll-snap-align: start;
+  }
+
+  /* 좌우 화살표: 카드 이미지(정사각, 폭 45%) 세로 가운데에 겹침 */
+  .set-sale__scroller {
+    position: relative;
+    display: block;
+    min-width: 0;
+    container-type: inline-size;
+  }
+  .set-sale__arrow {
+    position: absolute;
+    top: calc(45cqw / 2);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--charcoal);
+    box-shadow: 0 2px 8px rgba(34, 34, 34, 0.08);
+    transform: translateY(-50%);
+    transition: opacity var(--dur-fast) var(--ease);
+  }
+  .set-sale__prev { left: calc(var(--sp-5) * -1); }
+  .set-sale__next { right: calc(var(--sp-5) * -1); }
+  /* 끝에 닿으면 숨김. 키보드 포커스가 남아 있을 때만 흐리게 보여 위치를 잃지 않게 */
+  .set-sale__arrow[aria-disabled="true"] {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .set-sale__arrow[aria-disabled="true"]:focus-visible { opacity: 0.3; }
+
+  .tip-card { padding: var(--sp-20); }
+
+  /* 베스트 탭: 넘치면 가로 스크롤, 누르는 영역 44 */
+  .tabs {
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 0;
+    box-shadow: inset 0 -1px 0 var(--line); /* 스크롤 영역 안에서도 선 위에 밑줄이 보이도록 */
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs__btn {
+    flex-shrink: 0;
+    min-height: 44px;
+    white-space: nowrap;
+  }
+  .tabs__btn[aria-selected="true"]::after { bottom: 0; }
+
+  /* 체형별 후기: 소개 → 카드 1열 → 전체 보기 */
+  .review__inner { grid-template-columns: minmax(0, 1fr); }
+  .review-card__photos .media { width: 70px; }
+}
