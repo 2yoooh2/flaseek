@@ -221,6 +221,8 @@ del { text-decoration: line-through; }
   font-weight: var(--fw-bold);
   letter-spacing: var(--ls-label);
 }
+.logo a { display: block; }
+.logo img { display: block; width: auto; height: 28px; }
 
 .search {
   position: relative;
@@ -428,6 +430,12 @@ del { text-decoration: line-through; }
 }
 .footer__links li + li::before { content: "·"; margin: 0 var(--sp-5); }
 .footer__links a:hover { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
+.footer__notice {
+  margin-top: var(--sp-20);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  opacity: 0.8;
+}
 
 /* ---------- Mobile bottom nav (767px 이하에서만 보임) ---------- */
 .bottom-nav { display: none; }
@@ -504,6 +512,7 @@ del { text-decoration: line-through; }
     padding: var(--sp-10) 0;
   }
   .logo { grid-column: 1; grid-row: 1; }
+  .logo img { height: 22px; }
   .header__icons {
     grid-column: 2;
     grid-row: 1;
