@@ -138,7 +138,7 @@
   }
 
   /* ---------- 3. 베스트 탭 필터 ----------
-     - 전체: SET 전용 카드(data-category="set")를 제외한 기본 6개
+     - 전체: SET 전용 카드(data-category="set")와 분류 탭 전용 카드(data-tab-only)를 제외한 기본 6개
      - 그 외: data-category에 해당 값이 있는 카드만 */
   const tabList = document.querySelector('.best .tabs');
   const panel = document.getElementById('bestPanel');
@@ -151,7 +151,7 @@
       cards.forEach((card) => {
         const categories = card.dataset.category.split(' ');
         const visible = filter === 'all'
-          ? !categories.includes('set')
+          ? !categories.includes('set') && !('tabOnly' in card.dataset)
           : categories.includes(filter);
         card.hidden = !visible;
       });
@@ -190,7 +190,7 @@
     });
   }
 
-  /* ---------- 4. 체형별 후기 키 칩 (선택 상태만 변경) ---------- */
+  /* ---------- 4. 체형별 후기 키 칩 (선택한 키대의 후기만 표시) ---------- */
   const chipGroup = document.querySelector('.review__chips');
   if (chipGroup) {
     chipGroup.addEventListener('click', (e) => {
@@ -198,6 +198,9 @@
       if (!chip) return;
       chipGroup.querySelectorAll('.chip').forEach((c) => {
         c.setAttribute('aria-pressed', String(c === chip));
+      });
+      document.querySelectorAll('.review__cards > li').forEach((card) => {
+        card.hidden = card.dataset.height !== chip.dataset.height;
       });
     });
   }

@@ -68,7 +68,6 @@
   <nav class="gnb" aria-label="상품 카테고리">
     <ul class="inner gnb__list">
       <li><a href="#best">BEST</a></li>
-      <li><a href="#">NEW</a></li>
       <li><a href="#set-sale" class="is-point">SET 특가</a></li>
       <li><a href="https://www.flaseek.com/shop/shopbrand.html?xcode=002&amp;mcode=001&amp;type=Y" target="_blank" rel="noopener">압박스타킹</a></li>
       <li><a href="https://www.flaseek.com/shop/shopbrand.html?xcode=002&amp;mcode=002&amp;type=Y" target="_blank" rel="noopener">레깅스</a></li>
@@ -155,25 +154,7 @@
       </div>
     </section>
 
-    <!-- 5. 동그란 바로가기 -->
-    <section class="section quick" aria-label="바로가기" data-aos="fade-up">
-      <ul class="inner quick__list">
-        <li><a class="quick__link" href="#">
-          <span class="media quick__icon"><span class="ph" aria-hidden="true"><!-- 아이콘 --></span></span>NEW</a></li>
-        <li><a class="quick__link" href="#best">
-          <span class="media quick__icon"><span class="ph" aria-hidden="true"><!-- 아이콘 --></span></span>BEST</a></li>
-        <li><a class="quick__link" href="#set-sale">
-          <span class="media quick__icon quick__icon--point"><span class="ph" aria-hidden="true"><!-- 아이콘 --></span></span>SET 특가</a></li>
-        <li><a class="quick__link" href="#">
-          <span class="media quick__icon"><span class="ph" aria-hidden="true"><!-- 아이콘 --></span></span>다리 라인</a></li>
-        <li><a class="quick__link" href="#">
-          <span class="media quick__icon"><span class="ph" aria-hidden="true"><!-- 아이콘 --></span></span>겨울 보온</a></li>
-        <li><a class="quick__link" href="#">
-          <span class="media quick__icon"><span class="ph" aria-hidden="true"><!-- 아이콘 --></span></span>군살 커버</a></li>
-      </ul>
-    </section>
-
-    <!-- 6. SET 특가 -->
+    <!-- 5. SET 특가 -->
     <section class="section set-sale" id="set-sale" aria-labelledby="setSaleTitle" data-aos="fade-up">
       <div class="inner">
         <div class="sec-head">
@@ -246,6 +227,24 @@
       </div>
     </section>
 
+    <!-- 6. 쿠폰 띠배너 -->
+    <aside class="coupon-band" aria-label="회원가입 쿠폰 안내">
+      <div class="inner coupon-band__inner">
+        <!-- 장식: 로고 꽃잎 모양 -->
+        <svg class="coupon-band__petal" viewBox="0 0 152 126" fill="currentColor" aria-hidden="true">
+          <path id="petalTop" d="M0 2 52 14q6 2 8 8l10 40q0 6-6 4L28 48q-6-3-8-8Z"/>
+          <path id="petalBottom" d="M18 118 30 88q2-4 6-5l28-6q6 0 4 5l-14 26q-3 5-8 6Z"/>
+          <use href="#petalTop" transform="matrix(-1 0 0 1 151 0)"/>
+          <use href="#petalBottom" transform="matrix(-1 0 0 1 151 0)"/>
+        </svg>
+        <div class="coupon-band__text">
+          <p class="coupon-band__title">회원가입하면 <strong>최대 7,000원</strong> 할인쿠폰</p>
+          <p class="coupon-band__desc">가입 즉시 발급 · 5만원 이상 구매 시 사용 · 발급 후 7일 이내</p>
+        </div>
+        <a class="btn-pill" href="https://www.flaseek.com/shop/idinfo.html" target="_blank" rel="noopener">쿠폰 받기 →</a>
+      </div>
+    </aside>
+
     <!-- 7. 베스트 -->
     <section class="section best" id="best" aria-labelledby="bestTitle" data-aos="fade-up">
       <div class="inner">
@@ -290,47 +289,72 @@
                 <p class="price__now"><span class="price__rate"><span class="sr-only">할인율</span>38%</span><span><span class="sr-only">판매가</span>45,800원</span></p>
               </a>
             </li>
+            <li class="card" data-category="leggings">
+              <a class="card__link" href="https://www.flaseek.com/shop/shopdetail.html?branduid=1060064" target="_blank" rel="noopener">
+                <div class="media media--1x1 card__thumb">
+                  <img src="images/products/leggings-napping-black.gif" alt="압박레깅스 냅핑 기모 블랙 이미지" width="260" height="260" loading="lazy">
+                </div>
+                <h3 class="card__name">압박레깅스 냅핑(기모) - 블랙</h3>
+                <p class="card__desc">기모안감 · 따뜻한 보온성</p>
+                <del class="price__origin"><span class="sr-only">정가</span>29,800원</del>
+                <p class="price__now"><span class="price__rate"><span class="sr-only">할인율</span>33%</span><span><span class="sr-only">판매가</span>19,800원</span></p>
+              </a>
+            </li>
+            <li class="card" data-category="shapewear">
+              <a class="card__link" href="https://www.flaseek.com/shop/shopdetail.html?branduid=1212435" target="_blank" rel="noopener">
+                <div class="media media--1x1 card__thumb">
+                  <img src="images/products/secret-back-deal.gif" alt="시크릿 백 힙업 팬티 모음구성 이미지" width="260" height="260" loading="lazy">
+                </div>
+                <h3 class="card__name">시크릿 백 엉뽕 힙업 팬티 보정속옷 모음구성</h3>
+                <p class="card__desc">볼륨있는 완벽한 힙 라인 몸매 보정</p>
+                <del class="price__origin"><span class="sr-only">정가</span>24,800원</del>
+                <p class="price__now"><span class="price__rate"><span class="sr-only">할인율</span>36%</span><span><span class="sr-only">판매가</span>15,800원</span></p>
+              </a>
+            </li>
+            <li class="card" data-category="leggings">
+              <a class="card__link" href="https://www.flaseek.com/shop/shopdetail.html?branduid=991801" target="_blank" rel="noopener">
+                <div class="media media--1x1 card__thumb">
+                  <img src="images/products/leggings-seamless-black.gif" alt="압박레깅스 심리스 블랙 이미지" width="260" height="260" loading="lazy">
+                </div>
+                <h3 class="card__name">압박레깅스 심리스 - 블랙 (수면압박스타킹)</h3>
+                <p class="card__desc">일상·수면용 · 다리 붓기 케어</p>
+                <del class="price__origin"><span class="sr-only">정가</span>29,800원</del>
+                <p class="price__now"><span class="price__rate"><span class="sr-only">할인율</span>33%</span><span><span class="sr-only">판매가</span>19,800원</span></p>
+              </a>
+            </li>
             <li class="card" data-category="stocking">
+              <a class="card__link" href="https://www.flaseek.com/shop/shopdetail.html?branduid=1122490" target="_blank" rel="noopener">
+                <div class="media media--1x1 card__thumb">
+                  <img src="images/products/pantyhose-deal.jpg" alt="고탄력 팬티스타킹 모음구성 이미지" width="260" height="260" loading="lazy">
+                </div>
+                <h3 class="card__name">고탄력 팬티스타킹 보정 압박스타킹 모음구성</h3>
+                <p class="card__desc">자연스러운 컬러 · 고탄력 원사</p>
+                <del class="price__origin"><span class="sr-only">정가</span>23,800원</del>
+                <p class="price__now"><span class="price__rate"><span class="sr-only">할인율</span>33%</span><span><span class="sr-only">판매가</span>15,800원</span></p>
+              </a>
+            </li>
+
+            <!-- 분류 탭 전용 (data-tab-only): 전체 탭에서는 종류가 겹치지 않게 숨김 -->
+            <li class="card" data-category="stocking" data-tab-only hidden>
               <a class="card__link" href="https://www.flaseek.com/shop/shopdetail.html?branduid=3519779" target="_blank" rel="noopener">
                 <div class="media media--1x1 card__thumb">
                   <img src="images/products/seethrough-plus-skin1.gif" alt="압박스타킹 시스루 플러스 스킨톤 착용 이미지" width="260" height="260" loading="lazy">
                 </div>
-                <h3 class="card__name">압박스타킹 시스루 플러스</h3>
-                <p class="card__desc">스킨1 · 스킨2</p>
+                <h3 class="card__name">압박스타킹 시스루 플러스 - 스킨1</h3>
+                <p class="card__desc">밝은~보통 피부용 · 비침있음</p>
                 <del class="price__origin"><span class="sr-only">정가</span>27,800원</del>
                 <p class="price__now"><span class="price__rate"><span class="sr-only">할인율</span>35%</span><span><span class="sr-only">판매가</span>17,800원</span></p>
               </a>
             </li>
-            <li class="card" data-category="shapewear">
+            <li class="card" data-category="shapewear" data-tab-only hidden>
               <a class="card__link" href="https://www.flaseek.com/shop/shopdetail.html?branduid=1027307" target="_blank" rel="noopener">
                 <div class="media media--1x1 card__thumb">
-                  <img src="images/products/camisole-nude.gif" alt="시크릿 캐미솔 몸매 보정속옷 누드·블랙 컬러 이미지" width="260" height="260" loading="lazy">
+                  <img src="images/products/camisole-nude.gif" alt="시크릿 캐미솔 몸매 보정속옷 누드 이미지" width="260" height="260" loading="lazy">
                 </div>
-                <h3 class="card__name">시크릿 캐미솔 몸매 보정속옷</h3>
-                <p class="card__desc">누드 · 블랙</p>
+                <h3 class="card__name">시크릿 캐미솔 몸매 보정속옷 - 누드</h3>
+                <p class="card__desc">상체 군살 몸매 보정</p>
                 <del class="price__origin"><span class="sr-only">정가</span>74,800원</del>
                 <p class="price__now"><span class="price__rate"><span class="sr-only">할인율</span>38%</span><span><span class="sr-only">판매가</span>45,800원</span></p>
-              </a>
-            </li>
-            <!-- 5·6번째 상품: 공홈 메인에 없는 상품이라 이미지·가격 미정 (링크는 해당 카테고리 목록) -->
-            <li class="card" data-category="leggings">
-              <a class="card__link" href="https://www.flaseek.com/shop/shopbrand.html?xcode=002&amp;mcode=002&amp;type=Y" target="_blank" rel="noopener">
-                <div class="media media--1x1 card__thumb">
-                  <div class="ph" role="img" aria-label="블랙 기모 보정 레깅스 착용 이미지"><!-- IMG --></div>
-                </div>
-                <h3 class="card__name">기모 보정 레깅스</h3>
-                <p class="card__desc">블랙 · 차콜</p>
-                <p class="price__check">[가격 확인]</p>
-              </a>
-            </li>
-            <li class="card" data-category="stocking">
-              <a class="card__link" href="https://www.flaseek.com/shop/shopbrand.html?xcode=002&amp;mcode=003&amp;type=Y" target="_blank" rel="noopener">
-                <div class="media media--1x1 card__thumb">
-                  <div class="ph" role="img" aria-label="데일리 팬티스타킹 컬러 구성 이미지"><!-- IMG --></div>
-                </div>
-                <h3 class="card__name">데일리 팬티스타킹</h3>
-                <p class="card__desc">살색 · 커피 · 블랙</p>
-                <p class="price__check">[가격 확인]</p>
               </a>
             </li>
 
@@ -388,40 +412,82 @@
         <div class="review__intro">
           <span class="en-label sec-head__label">REVIEW</span>
           <h2 class="sec-head__title" id="reviewTitle">나와 비슷한 체형의<br>후기를 찾아보세요</h2>
-          <p class="review__lead">키와 평소 사이즈로 후기를 골라 볼 수 있어요</p>
+          <p class="review__lead">키를 선택하면 비슷한 체형의 후기를 볼 수 있어요</p>
           <div class="review__chips" role="group" aria-label="키 선택">
-            <button class="chip" type="button" aria-pressed="false">150cm대</button>
-            <button class="chip" type="button" aria-pressed="true">160cm대</button>
-            <button class="chip" type="button" aria-pressed="false">170cm대</button>
+            <button class="chip" type="button" data-height="150" aria-pressed="false">150cm대</button>
+            <button class="chip" type="button" data-height="160" aria-pressed="true">160cm대</button>
+            <button class="chip" type="button" data-height="170" aria-pressed="false">170cm대</button>
           </div>
         </div>
 
-        <ul class="review__cards" aria-label="예시 후기">
-          <li>
-            <article class="review-card" aria-label="예시 후기 1">
-              <span class="badge-tint">163cm · 58kg · 평소 66 · 구매 FREE</span>
+        <ul class="review__cards" aria-label="구매 후기" aria-live="polite">
+          <li data-height="150" hidden>
+            <article class="review-card" aria-label="ka*****님 후기">
+              <span class="badge-tint">155cm · 45kg · ka*****</span>
               <p class="review-card__stars" role="img" aria-label="별점 5점 만점에 5점">★★★★★</p>
-              <p class="review-card__text">예시 후기 자리예요. 착용감과 사이즈가 어땠는지 실제 후기로 바꿔 넣어 주세요.</p>
+              <p class="review-card__text">압박 스타킹 신다가 일반 스타킹 못 신겠어요~~이래저래 요 스타킹만 사다보니 7장이 되었네요~~치마던 바지던 스타킹 착용 전.후가 다르니 중독된 것처럼 매일 신고 다닙니다~~ …</p>
               <div class="review-card__photos">
-                <div class="media media--1x1 media--round"><div class="ph ph--line" role="img" aria-label="예시 후기 1 첨부 사진 1"></div></div>
-                <div class="media media--1x1 media--round"><div class="ph ph--line" role="img" aria-label="예시 후기 1 첨부 사진 2"></div></div>
+                <div class="media media--1x1 media--round"><img src="images/reviews/review-2-1.jpg" alt="스커트에 압박스타킹을 신은 뒷모습" width="400" height="400" loading="lazy"></div>
+                <div class="media media--1x1 media--round"><img src="images/reviews/review-2-2.jpg" alt="스커트에 압박스타킹을 신은 옆모습" width="400" height="400" loading="lazy"></div>
               </div>
             </article>
           </li>
-          <li>
-            <article class="review-card" aria-label="예시 후기 2">
-              <span class="badge-tint">158cm · 52kg · 평소 55 · 구매 FREE</span>
+          <li data-height="150" hidden>
+            <article class="review-card" aria-label="vo*****님 후기">
+              <span class="badge-tint">159cm · 49kg · vo*****</span>
               <p class="review-card__stars" role="img" aria-label="별점 5점 만점에 5점">★★★★★</p>
-              <p class="review-card__text">예시 후기 자리예요. 착용감과 사이즈가 어땠는지 실제 후기로 바꿔 넣어 주세요.</p>
+              <p class="review-card__text">… 압박스타킹이라서 신을때 조금 힘들지만 신고나면 의외로 편해용 짱이에요 최고ㅠㅠ!!</p>
               <div class="review-card__photos">
-                <div class="media media--1x1 media--round"><div class="ph ph--line" role="img" aria-label="예시 후기 2 첨부 사진 1"></div></div>
-                <div class="media media--1x1 media--round"><div class="ph ph--line" role="img" aria-label="예시 후기 2 첨부 사진 2"></div></div>
+                <div class="media media--1x1 media--round"><img src="images/reviews/review-3-1.jpg" alt="체크 스커트에 압박스타킹과 롱부츠를 신은 모습" width="400" height="400" loading="lazy"></div>
+                <div class="media media--1x1 media--round"><img src="images/reviews/review-3-2.jpg" alt="플레시크 시스루 플러스 제품 상자" width="400" height="400" loading="lazy"></div>
+              </div>
+            </article>
+          </li>
+          <li data-height="160">
+            <article class="review-card" aria-label="xc****님 후기">
+              <span class="badge-tint">164cm · 47kg · xc****</span>
+              <p class="review-card__stars" role="img" aria-label="별점 5점 만점에 5점">★★★★★</p>
+              <p class="review-card__text">압박스타킹은 첨 사봤는데 라인 잘잡아줘서 너무 좋아요♥ 찢어지지 않게 튼튼한 느낌도 들고 다리 색도 보정된거보면 진짜 최고체고!! …</p>
+              <div class="review-card__photos">
+                <div class="media media--1x1 media--round"><img src="images/reviews/review-1-1.jpg" alt="압박스타킹을 신은 모습" width="400" height="400" loading="lazy"></div>
+                <div class="media media--1x1 media--round"><img src="images/reviews/review-1-2.jpg" alt="플레시크 시스루 플러스 제품 상자" width="400" height="400" loading="lazy"></div>
+              </div>
+            </article>
+          </li>
+          <li data-height="160">
+            <article class="review-card" aria-label="nh******님 후기">
+              <span class="badge-tint">162cm · 58kg · nh******</span>
+              <p class="review-card__stars" role="img" aria-label="별점 5점 만점에 5점">★★★★★</p>
+              <p class="review-card__text">학교갈때 신을 스타킹인데 너뮤 좋아요 몸매 보정되고 살짝 날씬해보이고 군살정리 싹 해주고!!! 쫀쫀해서 좋아영 …</p>
+              <div class="review-card__photos">
+                <div class="media media--1x1 media--round"><img src="images/reviews/review-4-1.jpg" alt="스커트에 압박스타킹을 신은 모습" width="400" height="400" loading="lazy"></div>
+                <div class="media media--1x1 media--round"><img src="images/reviews/review-4-2.jpg" alt="플레시크 시스루 플러스 제품 상자" width="400" height="400" loading="lazy"></div>
+              </div>
+            </article>
+          </li>
+          <li data-height="170" hidden>
+            <article class="review-card" aria-label="tj****님 후기">
+              <span class="badge-tint">173cm · 51kg · tj****</span>
+              <p class="review-card__stars" role="img" aria-label="별점 5점 만점에 5점">★★★★★</p>
+              <p class="review-card__text">종아리부터 허벅지까지 짱짱하게 잡아줘서 좋아요 압박 진짜 잘되서 라인 깔끔하게 만들어주고 재질도 튼튼한게 웬만하면 찢어지거나 올 나갈 일은 없어보이네요 …</p>
+              <div class="review-card__photos">
+                <div class="media media--1x1 media--round"><img src="images/reviews/review-5-1.jpg" alt="스커트에 압박스타킹을 신은 옆모습" width="400" height="400" loading="lazy"></div>
+              </div>
+            </article>
+          </li>
+          <li data-height="170" hidden>
+            <article class="review-card" aria-label="im****님 후기">
+              <span class="badge-tint">172cm · 54kg · im****</span>
+              <p class="review-card__stars" role="img" aria-label="별점 5점 만점에 5점">★★★★★</p>
+              <p class="review-card__text">처음 봤을땐 스킨2가 생각보다 어두워보여서 어쩌지 싶었는데 막상 입고나니까 제 피부톤이랑 딱 알맞게 잘 어우러지고 혼자 붕 뜨는 감도 없어서 완전 만족! …</p>
+              <div class="review-card__photos">
+                <div class="media media--1x1 media--round"><img src="images/reviews/review-6-1.jpg" alt="스커트에 압박스타킹을 신은 앞모습과 옆모습" width="400" height="400" loading="lazy"></div>
               </div>
             </article>
           </li>
         </ul>
 
-        <a class="review__more" href="https://www.flaseek.com/board/board.html?code=flaseek_board18" target="_blank" rel="noopener">체형별 후기 <br>전체 보기 →</a>
+        <a class="review__more" href="https://www.flaseek.com/board/power_review.html" target="_blank" rel="noopener">공식몰 후기 <br>전체 보기 →</a>
       </div>
     </section>
 

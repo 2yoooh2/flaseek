@@ -1,6 +1,6 @@
 /* =========================================================
    FLASEEK Main (PC)
-   - 히어로, 바로가기, SET 특가, 베스트, 체형별 후기
+   - 히어로, SET 특가, 쿠폰 띠배너, 베스트, 체형별 후기
    ========================================================= */
 
 /* ---------- AOS: 아래에서 살짝(30px)만 올라오도록 기본값(100px) 완화 ---------- */
@@ -201,36 +201,6 @@
 }
 
 /* =========================================================
-   Quick links
-   ========================================================= */
-/* 다음 SET 특가 섹션의 위 여백(60)만 남기기 위해 아래 여백 제거 */
-.quick { padding-bottom: 0; }
-
-.quick__list {
-  display: flex;
-  justify-content: center;
-  gap: var(--sp-50);
-}
-.quick__link {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--sp-10);
-  font-size: var(--fs-sub);
-  line-height: var(--lh-sub);
-  font-weight: var(--fw-medium);
-}
-.quick__icon {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  transition: transform var(--dur-fast) var(--ease);
-}
-.quick__icon .ph { border-radius: 50%; }
-.quick__icon--point .ph { background: var(--brand-pink-tint); color: var(--brand-pink-strong); }
-.quick__link:hover .quick__icon { transform: translateY(-4px); }
-
-/* =========================================================
    SET 특가 – 카드 3개 + 안내 카드
    ========================================================= */
 /* PC~태블릿: ul을 없는 것처럼 처리해 카드가 바깥 그리드에 바로 들어감 */
@@ -245,9 +215,11 @@
   align-items: flex-start;
   padding: var(--sp-30);
   border-radius: var(--radius-sm);
-  background: var(--brand-pink-tint);
+  background: var(--charcoal); /* 아래 쿠폰 띠배너(연핑크)와 구분 */
+  color: var(--white);
 }
-.tip-card__label { color: var(--brand-pink-strong); }
+.tip-card .btn-pill { background: var(--white); color: var(--charcoal); }
+.tip-card__label { color: var(--brand-pink); }
 .tip-card__title {
   margin-top: var(--sp-10);
   font-size: var(--fs-h3);
@@ -258,10 +230,51 @@
   margin-top: var(--sp-10);
   font-size: var(--fs-sub);
   line-height: var(--lh-sub);
-  color: var(--text-sub);
+  color: var(--line);
 }
 .tip-card .btn-pill { margin-top: var(--sp-20); }
 .tip-card__text { display: flex; flex-direction: column; align-items: flex-start; }
+
+/* =========================================================
+   쿠폰 띠배너 (SET 특가와 베스트 사이)
+   ========================================================= */
+.coupon-band {
+  overflow: hidden; /* 꽃잎 장식이 띠 밖으로 나가지 않게 */
+  background: var(--brand-pink-tint);
+}
+.coupon-band__inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-20);
+  padding-top: var(--sp-30);
+  padding-bottom: var(--sp-30);
+}
+.coupon-band__text,
+.coupon-band .btn-pill { position: relative; }
+.coupon-band .btn-pill { flex-shrink: 0; }
+.coupon-band__petal {
+  position: absolute;
+  top: 50%;
+  right: 20%;
+  width: 240px;
+  color: var(--brand-pink);
+  opacity: 0.18;
+  transform: translateY(-50%) rotate(-12deg);
+}
+.coupon-band__title {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  font-weight: var(--fw-bold);
+}
+.coupon-band__title strong { color: var(--brand-pink-strong); }
+.coupon-band__desc {
+  margin-top: var(--sp-5);
+  font-size: var(--fs-sub);
+  line-height: var(--lh-sub);
+  color: var(--text-sub);
+}
 
 /* =========================================================
    베스트 – 탭
@@ -297,7 +310,10 @@
 
 /* 베스트 6개: PC·작은 PC·태블릿 3열 × 2줄 (모바일 2열 × 3줄)
    PC 카드 폭 (1200 - 20 × 2) / 3 ≈ 387px */
-.best__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.best__grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-50) var(--sp-30); /* 상하 · 좌우 */
+}
 
 /* SET 탭 TIP 카드: 3열이라 SET 카드 3개 아래 한 줄 전체, 가로 배치 */
 .best__grid .tip-card {
@@ -336,6 +352,7 @@
 }
 
 .review__cards { display: contents; }
+.review__cards > li { align-self: stretch; } /* 후기 길이가 달라도 카드 높이 통일 */
 
 .review-card {
   display: flex;
@@ -403,9 +420,6 @@
     padding-left: var(--sp-20);
   }
 
-  /* 바로가기: 한 줄 6개 */
-  .quick__list { gap: var(--sp-30); }
-
   /* SET 특가 / 베스트 SET 탭: TIP 카드는 한 줄 전체, 가로 배치 */
   .tip-card {
     grid-column: 1 / -1;
@@ -461,14 +475,6 @@
   .hero-set__title { margin-top: var(--sp-10); }
   .hero-set__rule { margin: var(--sp-15) 0; }
 
-  /* 바로가기: 3 × 2 그리드 */
-  .quick__list {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--sp-25) var(--sp-20);
-  }
-  .quick__icon { width: 70px; height: 70px; }
-
   /* SET 특가: 카드 3개는 가로 스크롤 한 줄, TIP은 그 아래 */
   .set-sale__grid { grid-template-columns: minmax(0, 1fr); }
   .set-sale__cards {
@@ -519,7 +525,10 @@
   .set-sale__arrow[aria-disabled="true"]:focus-visible { opacity: 0.3; }
 
   /* TIP 카드: 다시 세로 배치 (문구 → 버튼) */
-  .best__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .best__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-40) var(--sp-15);
+  }
 
   .tip-card,
   .best__grid .tip-card {
@@ -530,6 +539,16 @@
   }
   .tip-card .btn-pill,
   .best__grid .tip-card .btn-pill { margin-top: var(--sp-20); }
+
+  /* 쿠폰 띠배너: 문구 아래에 버튼 */
+  .coupon-band__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-15);
+    padding-top: var(--sp-25);
+    padding-bottom: var(--sp-25);
+  }
+  .coupon-band__petal { right: -20px; width: 180px; }
 
   /* 베스트 탭: 넘치면 가로 스크롤, 누르는 영역 44 */
   .tabs {

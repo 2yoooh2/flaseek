@@ -80,8 +80,8 @@ del { text-decoration: line-through; }
 
 /* ---------- Typography helpers ---------- */
 .en-label {
-  font-size: var(--fs-label);
-  line-height: var(--lh-label);
+  font-size: var(--fs-sub);
+  line-height: var(--lh-sub);
   font-weight: var(--fw-bold);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
@@ -163,8 +163,8 @@ del { text-decoration: line-through; }
   border-radius: var(--radius-sm);
   background: var(--brand-pink-tint);
   color: var(--brand-pink-strong);
-  font-size: var(--fs-label);
-  line-height: var(--lh-label);
+  font-size: var(--fs-sub);
+  line-height: var(--lh-sub);
   font-weight: var(--fw-medium);
 }
 
@@ -307,6 +307,42 @@ del { text-decoration: line-through; }
 .gnb__list a:hover { color: var(--brand-pink-strong); }
 .gnb__list .is-point { color: var(--brand-pink-strong); font-weight: var(--fw-bold); }
 
+/* SET 특가 강조: 별 2개는 항상 보임 (메뉴 간격은 그대로) */
+.gnb__list li:has(> .is-point) { position: relative; }
+.gnb__list li:has(> .is-point)::after,
+.gnb__list .is-point::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: var(--brand-pink);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  pointer-events: none;
+}
+.gnb__list .is-point::after { top: 7px; right: -10px; }
+.gnb__list li:has(> .is-point)::after { bottom: 10px; left: -9px; width: 10px; height: 10px; }
+
+/* 반짝임: 글자 위로 빛이 2초마다 스치고 별 2개가 번갈아 커졌다 작아짐 (움직임 줄이기 사용자 제외) */
+@media (prefers-reduced-motion: no-preference) {
+  .gnb__list .is-point {
+    background: linear-gradient(110deg, var(--brand-pink-strong) 40%, #FF9DBD 50%, var(--brand-pink-strong) 60%) 100% 0 / 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: point-shine 2s linear infinite;
+  }
+  .gnb__list .is-point::after { animation: point-twinkle 1.2s ease-in-out infinite alternate; }
+  .gnb__list li:has(> .is-point)::after { animation: point-twinkle 1.2s ease-in-out -1.2s infinite alternate; }
+}
+@keyframes point-shine {
+  0% { background-position: 100% 0; }
+  80%, 100% { background-position: 0 0; }
+}
+@keyframes point-twinkle {
+  from { opacity: 0.5; transform: scale(0.65); }
+  to { opacity: 1; transform: scale(1.1); }
+}
+
 /* ---------- Section ---------- */
 .section { padding: var(--sp-60) 0; }
 
@@ -322,16 +358,16 @@ del { text-decoration: line-through; }
   color: var(--text-sub);
 }
 .sec-head__title {
-  font-size: var(--fs-h2);
-  line-height: var(--lh-h2);
+  font-size: var(--fs-h1);
+  line-height: var(--lh-h1);
   font-weight: var(--fw-bold);
 }
 
 /* ---------- Product card ---------- */
+/* 간격: 사진 15 이름 5 설명 10 정가 0 판매가 → 사진 / 이름+설명 / 가격 세 묶음 */
 .card__link {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-10);
   height: 100%;
 }
 .card__thumb { border-radius: var(--radius-sm); }
@@ -341,18 +377,21 @@ del { text-decoration: line-through; }
 .card__link:hover .card__thumb > .ph { transform: scale(1.03); }
 
 .card__name {
+  margin-top: var(--sp-15);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
   font-weight: var(--fw-medium);
 }
 .card__link:hover .card__name { text-decoration: underline; text-underline-offset: 3px; }
 .card__desc {
+  margin-top: var(--sp-5);
   font-size: var(--fs-sub);
   line-height: var(--lh-sub);
   color: var(--text-sub);
 }
 
 .price__origin {
+  margin-top: var(--sp-10);
   font-size: var(--fs-sub);
   line-height: var(--lh-sub);
   color: var(--text-muted);
