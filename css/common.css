@@ -63,6 +63,12 @@ del { text-decoration: line-through; }
 }
 .skip-link:focus { transform: translateY(0); }
 
+/* 페이지 안 링크(#): 부드럽게 이동, 고정 헤더에 가리지 않게 */
+html { scroll-padding-top: var(--sp-80); }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
 /* ---------- Layout ---------- */
 .inner {
   width: var(--content-width);

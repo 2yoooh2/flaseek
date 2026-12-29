@@ -108,21 +108,27 @@
 
   /* ---------- 2. 히어로 슬라이더 ---------- */
   if (window.Swiper && document.querySelector('.hero')) {
-    new Swiper('.hero', {
+    // 안 보이는 슬라이드의 링크에 Tab 포커스가 가지 않게 함
+    const syncInert = (swiper) => {
+      swiper.slides.forEach((slide, i) => { slide.inert = i !== swiper.activeIndex; });
+    };
+
+    const hero = new Swiper('.hero', {
+      on: { init: syncInert, slideChange: syncInert },
       effect: 'fade',
       fadeEffect: { crossFade: true },
       speed: 700,
-      rewind: true, // 2장이라 loop 대신 rewind 사용 (끝 → 처음으로 자연스럽게)
+      rewind: true, // 3장이라 loop 대신 rewind 사용 (끝 → 처음으로 자연스럽게)
       autoplay: prefersReducedMotion
         ? false
-        : { delay: 5000, disableOnInteraction: false, pauseOnMouseEnter: true },
+        : { delay: 4000, disableOnInteraction: false }, // 마우스를 올려두거나 버튼을 눌러도 계속 넘어감
       navigation: {
         prevEl: '.hero__prev',
         nextEl: '.hero__next',
       },
       pagination: {
         el: '.hero__pagination',
-        type: 'fraction', // "1 / 2"
+        type: 'fraction', // "1 / 3"
       },
       keyboard: { enabled: true, onlyInViewport: true },
       a11y: {
@@ -135,6 +141,16 @@
         itemRoleDescriptionMessage: 'slide',
       },
     });
+
+    // 키보드로 슬라이더 안에 있는 동안은 자동 넘김을 멈춤
+    if (!prefersReducedMotion) {
+      hero.el.addEventListener('focusin', (e) => {
+        if (e.target.matches(':focus-visible')) hero.autoplay.stop();
+      });
+      hero.el.addEventListener('focusout', (e) => {
+        if (!hero.el.contains(e.relatedTarget) && !hero.autoplay.running) hero.autoplay.start();
+      });
+    }
   }
 
   /* ---------- 3. 베스트 탭 필터 ----------
