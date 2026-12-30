@@ -73,37 +73,22 @@
     updateGnbFade();
   }
 
-  /* 모바일 SET 특가 가로 스크롤: 좌우 화살표로 카드 1장씩 이동, 끝에 닿으면 해당 화살표 숨김 */
-  const setCards = document.getElementById('setSaleCards');
-  const setPrev = document.querySelector('.set-sale__prev');
-  const setNext = document.querySelector('.set-sale__next');
-
-  if (setCards && setPrev && setNext) {
-    const updateSetArrows = () => {
-      const max = setCards.scrollWidth - setCards.clientWidth;
-      setPrev.setAttribute('aria-disabled', String(setCards.scrollLeft <= 1));
-      setNext.setAttribute('aria-disabled', String(setCards.scrollLeft >= max - 1));
-    };
-
-    const scrollSetCards = (dir) => {
-      const card = setCards.querySelector('.card');
-      if (!card) return;
-      const gap = parseFloat(getComputedStyle(setCards).columnGap) || 0;
-      setCards.scrollBy({
-        left: dir * (card.offsetWidth + gap),
-        behavior: prefersReducedMotion ? 'auto' : 'smooth',
-      });
-    };
-
-    setPrev.addEventListener('click', () => {
-      if (setPrev.getAttribute('aria-disabled') !== 'true') scrollSetCards(-1);
+  /* 모바일 SET SALE: 4개만 먼저 보여주고 더보기로 나머지를 펼침
+     (접힘은 767px 이하 CSS에서만 적용, JS가 꺼져 있으면 8개 모두 표시) */
+  const setGrid = document.getElementById('setSaleGrid');
+  const setMore = document.getElementById('setSaleMore');
+  if (setGrid && setMore) {
+    setGrid.classList.add('is-collapsed');
+    setMore.hidden = false;
+    setMore.addEventListener('click', () => {
+      setGrid.classList.remove('is-collapsed');
+      setMore.setAttribute('aria-expanded', 'true');
+      // 버튼이 사라지므로 새로 나온 첫 상품으로 포커스를 옮김
+      const firstNew = setGrid.querySelector('.card:nth-child(5) a');
+      if (firstNew) firstNew.focus({ preventScroll: true });
+      setMore.hidden = true;
+      if (window.AOS) window.AOS.refresh();
     });
-    setNext.addEventListener('click', () => {
-      if (setNext.getAttribute('aria-disabled') !== 'true') scrollSetCards(1);
-    });
-    setCards.addEventListener('scroll', updateSetArrows, { passive: true });
-    window.addEventListener('resize', updateSetArrows);
-    updateSetArrows();
   }
 
   /* ---------- 2. 히어로 슬라이더 ---------- */
@@ -148,7 +133,7 @@
   }
 
   /* ---------- 3. 베스트 탭 필터 ----------
-     - 전체: SET 전용 카드(data-category="set")와 분류 탭 전용 카드(data-tab-only)를 제외한 기본 6개
+     - 전체: 분류 탭 전용 카드(data-tab-only)를 제외한 기본 6개
      - 그 외: data-category에 해당 값이 있는 카드만 */
   const tabList = document.querySelector('.best .tabs');
   const panel = document.getElementById('bestPanel');
@@ -161,7 +146,7 @@
       cards.forEach((card) => {
         const categories = card.dataset.category.split(' ');
         const visible = filter === 'all'
-          ? !categories.includes('set') && !('tabOnly' in card.dataset)
+          ? !('tabOnly' in card.dataset)
           : categories.includes(filter);
         card.hidden = !visible;
       });

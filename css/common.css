@@ -85,13 +85,6 @@ html { scroll-padding-top: var(--sp-80); }
 }
 
 /* ---------- Typography helpers ---------- */
-.en-label {
-  font-size: var(--fs-sub);
-  line-height: var(--lh-sub);
-  font-weight: var(--fw-bold);
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
-}
 
 /* ---------- Image placeholder ----------
    .media  : 비율·모서리·잘림을 담당하는 틀 (이미지로 교체해도 유지)
@@ -142,6 +135,8 @@ html { scroll-padding-top: var(--sp-80); }
 .btn-pill:hover { opacity: 0.85; }
 
 .link-more {
+  flex-shrink: 0;
+  white-space: nowrap;
   font-size: var(--fs-sub);
   line-height: var(--lh-sub);
   color: var(--text-sub);
@@ -350,18 +345,13 @@ html { scroll-padding-top: var(--sp-80); }
 }
 
 /* ---------- Section ---------- */
-.section { padding: var(--sp-60) 0; }
+.section { padding: var(--sp-100) 0; }
 
 .sec-head {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   margin-bottom: var(--sp-25);
-}
-.sec-head__label {
-  display: block;
-  margin-bottom: var(--sp-5);
-  color: var(--text-sub);
 }
 .sec-head__title {
   font-size: var(--fs-h1);
@@ -502,7 +492,7 @@ html { scroll-padding-top: var(--sp-80); }
 @media (max-width: 1023px) {
   .grid-4 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
-  .section { padding: var(--sp-50) 0; }
+  .section { padding: var(--sp-60) 0; }
 
   .search { width: 240px; }
 
@@ -542,7 +532,7 @@ html { scroll-padding-top: var(--sp-80); }
     gap: var(--sp-30) var(--sp-15);
   }
 
-  .section { padding: var(--sp-40) 0; }
+  .section { padding: var(--sp-50) 0; }
   .sec-head { margin-bottom: var(--sp-20); }
 
   .top-band {
