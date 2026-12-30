@@ -98,49 +98,39 @@
 }
 .hero__btn { margin-top: var(--sp-40); }
 
-/* ---------- Hero controls : ‹ 1 / 3 › (가운데 아래) ---------- */
+/* ---------- Hero controls : ● ○ ○ (사진 안 가운데 아래) ---------- */
 .hero__controls {
   position: absolute;
-  bottom: 0; /* 슬라이드 3 구두 아래 */
+  bottom: var(--sp-15);
   left: 50%;
   z-index: 10;
   display: flex;
   align-items: center;
-  padding: var(--sp-5);
   color: var(--charcoal);
   transform: translateX(-50%);
 }
-.hero__arrow {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  color: var(--charcoal);
-  transition: background-color var(--dur-fast) var(--ease);
-}
-/* 보이는 크기는 작게, 누르는 영역은 사방 5px 더 넓게 */
-.hero__arrow::before {
-  content: "";
-  position: absolute;
-  inset: -5px;
-}
-.hero__arrow svg { width: 12px; height: 12px; }
-.hero__arrow:hover { background: rgba(34, 34, 34, 0.1); }
-.hero__arrow:focus-visible { outline-color: var(--charcoal); }
-
 .hero .hero__pagination {
   position: static;
+  display: flex;
+  align-items: center;
   width: auto;
-  min-width: 40px;
-  font-size: var(--fs-label);
-  line-height: var(--lh-label);
-  font-weight: var(--fw-medium);
-  letter-spacing: 0;
-  text-align: center;
+  --swiper-pagination-bullet-size: 6px;
+  --swiper-pagination-bullet-horizontal-gap: 5px;
+  --swiper-pagination-color: var(--brand-pink-strong);
+  --swiper-pagination-bullet-inactive-color: var(--text-muted); /* 밝은 사진·검정 구두 위 모두 보이는 회색 */
+  --swiper-pagination-bullet-inactive-opacity: 1;
 }
+.hero .swiper-pagination-bullet {
+  position: relative;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+/* 점은 작게, 누르는 영역은 넓게 (옆 점과 겹치지 않는 폭) */
+.hero .swiper-pagination-bullet::before {
+  content: "";
+  position: absolute;
+  inset: -10px -5px;
+}
+.hero .swiper-pagination-bullet:focus-visible { outline-color: var(--charcoal); }
 
 /* =========================================================
    SET 특가 – 카드 3개 + 안내 카드
@@ -410,17 +400,6 @@
     color: transparent;
   }
   .hero__btn:focus-visible { outline-offset: -5px; }
-  /* 컨트롤: 사진 속 글자·다리를 가리지 않게 사진 바로 아래 가운데 */
-  .hero__controls {
-    position: static;
-    justify-content: center;
-    padding: var(--sp-10) 0 0;
-    transform: none;
-  }
-  .hero__arrow {
-    width: 30px;
-    height: 30px;
-  }
 
   /* SET 특가: 카드 3개는 가로 스크롤 한 줄, TIP은 그 아래 */
   .set-sale__grid { grid-template-columns: minmax(0, 1fr); }

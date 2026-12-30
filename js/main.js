@@ -122,20 +122,14 @@
       autoplay: prefersReducedMotion
         ? false
         : { delay: 4000, disableOnInteraction: false }, // 마우스를 올려두거나 버튼을 눌러도 계속 넘어감
-      navigation: {
-        prevEl: '.hero__prev',
-        nextEl: '.hero__next',
-      },
       pagination: {
         el: '.hero__pagination',
-        type: 'fraction', // "1 / 3"
+        type: 'bullets',
+        clickable: true,
       },
       keyboard: { enabled: true, onlyInViewport: true },
       a11y: {
-        prevSlideMessage: '이전 슬라이드',
-        nextSlideMessage: '다음 슬라이드',
-        firstSlideMessage: '첫 번째 슬라이드',
-        lastSlideMessage: '마지막 슬라이드',
+        paginationBulletMessage: '{{index}}번째 슬라이드로 이동',
         slideLabelMessage: '{{index}} / {{slidesLength}}',
         containerRoleDescriptionMessage: 'carousel',
         itemRoleDescriptionMessage: 'slide',
