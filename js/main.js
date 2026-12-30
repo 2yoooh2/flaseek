@@ -1,18 +1,9 @@
-/* =========================================================
-   FLASEEK Main (PC)
-   1. 헤더 고정 시 그림자
-   2. 히어로 슬라이더 (Swiper)
-   3. 베스트 탭 필터
-   4. 체형별 후기 키 칩
-   5. 혜택 띠 무한 흐름
-   6. AOS
-   ========================================================= */
 (() => {
   'use strict';
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- 1. 헤더 고정 시 그림자 ---------- */
+  /* ---------- 헤더 고정 시 그림자 ---------- */
   const header = document.getElementById('header');
   if (header) {
     const onScroll = () => {
@@ -22,25 +13,24 @@
     onScroll();
   }
 
-  /* 검색: 데모이므로 페이지 이동 막기 */
+  /* ---------- 검색 ---------- */
   const searchForm = document.getElementById('searchForm');
   if (searchForm) {
-    searchForm.addEventListener('submit', (e) => e.preventDefault());
+    searchForm.addEventListener('submit', (e) => e.preventDefault()); // 데모이므로 이동하지 않음
   }
 
-  /* 모바일 검색창 펼침: 헤더 검색 아이콘 + 하단 내비 검색 버튼이 같은 검색창을 연다 */
-  const searchToggles = ['searchToggle', 'bottomSearch']
-    .map((id) => document.getElementById(id))
-    .filter(Boolean);
-  const searchInput = document.getElementById('searchInput');
+  // 모바일: 헤더 아이콘과 하단 내비 버튼이 같은 검색창을 여닫음
   const headerToggle = document.getElementById('searchToggle');
+  const bottomToggle = document.getElementById('bottomSearch');
+  const searchInput = document.getElementById('searchInput');
 
-  if (header && searchToggles.length) {
+  if (header && headerToggle && bottomToggle && searchInput) {
+    const searchToggles = [headerToggle, bottomToggle];
     const setSearchOpen = (open) => {
       header.classList.toggle('is-search-open', open);
       searchToggles.forEach((btn) => btn.setAttribute('aria-expanded', String(open)));
-      if (headerToggle) headerToggle.setAttribute('aria-label', open ? '검색창 닫기' : '검색창 열기');
-      if (open && searchInput) searchInput.focus();
+      headerToggle.setAttribute('aria-label', open ? '검색창 닫기' : '검색창 열기');
+      if (open) searchInput.focus();
     };
 
     searchToggles.forEach((btn) => {
@@ -53,15 +43,15 @@
     header.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && header.classList.contains('is-search-open')) {
         setSearchOpen(false);
-        if (headerToggle) headerToggle.focus();
+        headerToggle.focus();
       }
     });
   }
 
-  /* 카테고리 메뉴(1023px 이하 가로 스크롤): 더 넘길 메뉴가 있으면 오른쪽 그라데이션 표시 */
+  /* ---------- 카테고리 메뉴: 더 넘길 메뉴가 있으면 오른쪽 그라데이션 표시 ---------- */
   const gnb = document.querySelector('.gnb');
-  const gnbList = gnb && gnb.querySelector('.gnb__list');
-  if (gnbList) {
+  const gnbList = document.querySelector('.gnb__list');
+  if (gnb && gnbList) {
     const updateGnbFade = () => {
       const max = gnbList.scrollWidth - gnbList.clientWidth;
       gnb.classList.toggle('has-more', gnbList.scrollLeft < max - 1);
@@ -69,12 +59,11 @@
     gnbList.addEventListener('scroll', updateGnbFade, { passive: true });
     window.addEventListener('resize', updateGnbFade);
     // 웹폰트 적용 후 메뉴 폭이 바뀌므로 한 번 더 계산
-    if (document.fonts) document.fonts.ready.then(updateGnbFade);
+    document.fonts.ready.then(updateGnbFade);
     updateGnbFade();
   }
 
-  /* 모바일 SET SALE: 4개만 먼저 보여주고 더보기로 나머지를 펼침
-     (접힘은 767px 이하 CSS에서만 적용, JS가 꺼져 있으면 8개 모두 표시) */
+  /* ---------- SET SALE 더보기 (접힘은 모바일 CSS에서만 적용) ---------- */
   const setGrid = document.getElementById('setSaleGrid');
   const setMore = document.getElementById('setSaleMore');
   if (setGrid && setMore) {
@@ -84,14 +73,13 @@
       setGrid.classList.remove('is-collapsed');
       setMore.setAttribute('aria-expanded', 'true');
       // 버튼이 사라지므로 새로 나온 첫 상품으로 포커스를 옮김
-      const firstNew = setGrid.querySelector('.card:nth-child(5) a');
-      if (firstNew) firstNew.focus({ preventScroll: true });
+      setGrid.querySelector('.card:nth-child(5) a').focus({ preventScroll: true });
       setMore.hidden = true;
       if (window.AOS) window.AOS.refresh();
     });
   }
 
-  /* ---------- 2. 히어로 슬라이더 ---------- */
+  /* ---------- 히어로 슬라이더 ---------- */
   if (window.Swiper && document.querySelector('.hero')) {
     // 안 보이는 슬라이드의 링크에 Tab 포커스가 가지 않게 함
     const syncInert = (swiper) => {
@@ -103,13 +91,12 @@
       effect: 'fade',
       fadeEffect: { crossFade: true },
       speed: 700,
-      rewind: true, // 3장이라 loop 대신 rewind 사용 (끝 → 처음으로 자연스럽게)
+      rewind: true,
       autoplay: prefersReducedMotion
         ? false
-        : { delay: 4000, disableOnInteraction: false }, // 마우스를 올려두거나 버튼을 눌러도 계속 넘어감
+        : { delay: 4000, disableOnInteraction: false },
       pagination: {
         el: '.hero__pagination',
-        type: 'bullets',
         clickable: true,
       },
       keyboard: { enabled: true, onlyInViewport: true },
@@ -132,9 +119,7 @@
     }
   }
 
-  /* ---------- 3. 베스트 탭 필터 ----------
-     - 전체: 분류 탭 전용 카드(data-tab-only)를 제외한 기본 6개
-     - 그 외: data-category에 해당 값이 있는 카드만 */
+  /* ---------- 베스트 탭 필터 (data-tab-only 카드는 전체 탭에서 제외) ---------- */
   const tabList = document.querySelector('.best .tabs');
   const panel = document.getElementById('bestPanel');
 
@@ -144,10 +129,9 @@
 
     const filterCards = (filter) => {
       cards.forEach((card) => {
-        const categories = card.dataset.category.split(' ');
         const visible = filter === 'all'
           ? !('tabOnly' in card.dataset)
-          : categories.includes(filter);
+          : card.dataset.category.split(' ').includes(filter);
         card.hidden = !visible;
       });
     };
@@ -185,7 +169,7 @@
     });
   }
 
-  /* ---------- 4. 체형별 후기 키 칩 (선택한 키대의 후기만 표시) ---------- */
+  /* ---------- 체형별 후기 필터 ---------- */
   const chipGroup = document.querySelector('.review__chips');
   if (chipGroup) {
     chipGroup.addEventListener('click', (e) => {
@@ -200,9 +184,8 @@
     });
   }
 
-  /* ---------- 5. 혜택 띠 무한 흐름 ----------
-     화면보다 넓어질 때까지 목록을 복제한 뒤, 같은 묶음을 한 번 더 이어 붙여
-     -50% 이동 시 끊김 없이 반복되게 한다. 복제본은 스크린리더에서 숨김. */
+  /* ---------- 혜택 띠 무한 흐름 ----------
+     화면보다 넓게 목록을 복제하고 같은 묶음을 한 번 더 붙여, -50% 이동 시 끊김 없이 반복 */
   const benefit = document.querySelector('.benefit');
   const startMarquee = () => {
     const track = benefit.querySelector('.benefit__track');
@@ -214,28 +197,24 @@
       track.appendChild(clone);
     };
 
-    // 절반(한 묶음)이 넓은 화면(최대 2560px)도 덮도록 채우기
     const minHalfWidth = Math.max(window.screen.width, 2560);
     let lists = 1;
     while (source.offsetWidth * lists < minHalfWidth && lists < 20) {
       cloneList();
       lists += 1;
     }
-    // 같은 묶음을 한 번 더 → 트랙 = [묶음][묶음]
     for (let i = 0; i < lists; i += 1) cloneList();
 
-    // 흐르는 속도를 폭과 무관하게 일정하게 (초당 약 60px)
-    const duration = (source.offsetWidth * lists) / 60;
-    track.style.animationDuration = `${duration}s`;
+    track.style.animationDuration = `${(source.offsetWidth * lists) / 60}s`; // 초당 60px
     benefit.classList.add('is-running');
   };
 
   if (benefit && !prefersReducedMotion) {
     // 웹폰트 적용 후 폭을 재야 복제 개수·속도가 정확함
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(startMarquee);
+    document.fonts.ready.then(startMarquee);
   }
 
-  /* ---------- 6. AOS ---------- */
+  /* ---------- AOS ---------- */
   if (window.AOS) {
     window.AOS.init({
       duration: 600,

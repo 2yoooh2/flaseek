@@ -8,16 +8,13 @@
   <!-- 포트폴리오용 리뉴얼 시안: 검색엔진에 노출되지 않도록 설정 -->
   <meta name="robots" content="noindex, nofollow">
 
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap">
 
-  <!-- Libraries -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
 
-  <!-- Styles -->
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/common.css">
   <link rel="stylesheet" href="css/main.css">
@@ -25,12 +22,12 @@
 <body>
   <a class="skip-link" href="#main">본문 바로가기</a>
 
-  <!-- 1. 상단 띠 -->
+  <!-- 상단 띠 -->
   <aside class="top-band" aria-label="회원 혜택 안내">
     <p class="inner">회원가입 시 최대 7,000원 할인쿠폰 즉시 발급</p>
   </aside>
 
-  <!-- 2. 헤더 (스크롤 시 상단 고정) -->
+  <!-- 헤더 -->
   <header class="header" id="header">
     <div class="inner header__inner">
       <h1 class="logo"><a href="index.html"><img src="images/logo.png" alt="FLASEEK" width="844" height="126"></a></h1>
@@ -43,7 +40,7 @@
         </button>
       </form>
 
-      <!-- 모바일 전용 아이콘 (767px 이하) -->
+      <!-- 모바일 전용 아이콘 -->
       <div class="header__icons">
         <button class="icon-btn" type="button" id="searchToggle" aria-label="검색창 열기" aria-expanded="false" aria-controls="searchForm">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -64,7 +61,7 @@
     </div>
   </header>
 
-  <!-- 3. 카테고리 메뉴 -->
+  <!-- 카테고리 메뉴 -->
   <nav class="gnb" aria-label="상품 카테고리">
     <ul class="inner gnb__list">
       <li><a href="#best">BEST</a></li>
@@ -80,18 +77,18 @@
 
   <main id="main">
 
-    <!-- 4. 히어로 슬라이더 -->
+    <!-- 히어로 슬라이더 -->
     <section class="hero swiper" aria-label="메인 기획전" aria-roledescription="carousel">
       <div class="swiper-wrapper">
 
-        <!-- 슬라이드 1 : WINTER SALE (글자가 이미지에 포함, 전체가 SET 특가로 가는 링크) -->
+        <!-- WINTER SALE (글자가 이미지에 포함, 전체가 링크) -->
         <div class="swiper-slide hero-slide hero-slide--sale">
           <a class="hero__bg" href="#set-sale" draggable="false">
             <img src="images/hero-01-winter-sale.webp" alt="WINTER SALE 최대 54% 할인, 3·5·7매 SET 보러가기" width="2560" height="849" fetchpriority="high" draggable="false">
           </a>
         </div>
 
-        <!-- 슬라이드 2 : 착용 전후 비교 -->
+        <!-- 착용 전후 비교 -->
         <div class="swiper-slide hero-slide hero-slide--compare">
           <div class="hero__bg">
             <img src="images/hero-02-compare.webp" alt="한쪽 허벅지에만 살색 압박스타킹을 신어 착용 전후를 비교한 모습" width="2560" height="890" loading="lazy" draggable="false">
@@ -103,7 +100,7 @@
           </div>
         </div>
 
-        <!-- 슬라이드 3 : 블랙 시스루 -->
+        <!-- 블랙 시스루 -->
         <div class="swiper-slide hero-slide hero-slide--model">
           <div class="hero__bg">
             <img src="images/hero-03-model.webp" alt="검정 시스루 스타킹을 신고 바닥에 앉아 있는 모델" width="2560" height="849" loading="lazy" draggable="false">
@@ -118,22 +115,17 @@
 
       </div>
 
-      <div class="hero__controls">
-        <div class="swiper-pagination hero__pagination"></div>
-      </div>
+      <div class="swiper-pagination hero__pagination"></div>
     </section>
 
-    <!-- 5. SET 특가 -->
-    <section class="section set-sale" id="set-sale" aria-labelledby="setSaleTitle" data-aos="fade-up">
+    <!-- SET SALE -->
+    <section class="section" id="set-sale" aria-labelledby="setSaleTitle" data-aos="fade-up">
       <div class="inner">
         <div class="sec-head">
-          <div>
-            <h2 class="sec-head__title" id="setSaleTitle">SET SALE</h2>
-          </div>
+          <h2 class="sec-head__title" id="setSaleTitle">SET SALE</h2>
           <a class="link-more" href="https://www.flaseek.com/shop/shopbrand.html?xcode=004&amp;mcode=005&amp;type=X" target="_blank" rel="noopener">전체보기 →</a>
         </div>
 
-        <!-- SET 카드 8개: 1240px 이상 4열 / 768~1239px 3열 / 모바일 2열(4개 먼저, 더보기로 펼침) -->
         <ul class="grid-4 set-sale__grid" id="setSaleGrid">
           <li class="card">
             <a class="card__link" href="https://www.flaseek.com/shop/shopdetail.html?branduid=1132439" target="_blank" rel="noopener">
@@ -236,7 +228,7 @@
       </div>
     </section>
 
-    <!-- 6. 쿠폰 띠배너 -->
+    <!-- 쿠폰 띠배너 -->
     <aside class="coupon-band" aria-label="회원가입 쿠폰 안내">
       <div class="inner coupon-band__inner">
         <!-- 장식: 로고 꽃잎 모양 -->
@@ -254,13 +246,11 @@
       </div>
     </aside>
 
-    <!-- 7. 베스트 -->
+    <!-- 베스트 -->
     <section class="section best" id="best" aria-labelledby="bestTitle" data-aos="fade-up">
       <div class="inner">
         <div class="sec-head">
-          <div>
-            <h2 class="sec-head__title" id="bestTitle">BEST</h2>
-          </div>
+          <h2 class="sec-head__title" id="bestTitle">BEST</h2>
           <a class="link-more" href="https://www.flaseek.com/shop/bestseller.html?xcode=BEST" target="_blank" rel="noopener">전체보기 →</a>
         </div>
 
@@ -271,7 +261,7 @@
           <button class="tabs__btn" type="button" role="tab" id="tab-shapewear" aria-selected="false" aria-controls="bestPanel" tabindex="-1" data-filter="shapewear">보정속옷</button>
         </div>
 
-        <!-- data-category: 탭 필터 기준 (공백으로 여러 개). -->
+        <!-- data-category: 탭 필터 기준 (공백으로 여러 개) -->
         <div id="bestPanel" role="tabpanel" aria-labelledby="tab-all">
           <ul class="grid-4 best__grid">
             <li class="card" data-category="stocking leggings">
@@ -364,13 +354,12 @@
                 <p class="price__now"><span class="price__rate"><span class="sr-only">할인율</span>38%</span><span><span class="sr-only">판매가</span>45,800원</span></p>
               </a>
             </li>
-
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- 8. 체형별 후기 -->
+    <!-- 체형별 후기 -->
     <section class="section review" aria-labelledby="reviewTitle">
       <div class="inner review__inner" data-aos="fade-up">
         <div class="review__intro">
@@ -453,19 +442,19 @@
       </div>
     </section>
 
-    <!-- 9. 혜택 띠 (흐르는 애니메이션: JS가 목록을 복제해 끊김 없이 반복) -->
+    <!-- 혜택 띠 (JS가 목록을 복제해 끊김 없이 반복) -->
     <section class="benefit" aria-label="쇼핑 혜택">
       <div class="benefit__track">
         <ul class="benefit__list">
           <li>5만 원 이상 무료배송</li>
-          <li>평일 오후 2시 30분 입금 확인 시 당일 출발</li>
+          <li>평일 14시 30분 전 결제 시 당일 발송</li>
         </ul>
       </div>
     </section>
 
   </main>
 
-  <!-- 10. 푸터 -->
+  <!-- 푸터 -->
   <footer class="footer">
     <div class="inner">
       <p class="footer__logo">FLASEEK</p>
@@ -479,7 +468,7 @@
     </div>
   </footer>
 
-  <!-- 11. 모바일 하단 고정 내비게이션 (767px 이하에서만 보임) -->
+  <!-- 모바일 하단 내비게이션 -->
   <nav class="bottom-nav" aria-label="모바일 바로가기">
     <ul class="bottom-nav__list">
       <li><a class="bottom-nav__item" href="index.html" aria-current="page">

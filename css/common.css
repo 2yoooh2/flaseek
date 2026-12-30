@@ -1,7 +1,5 @@
 /* =========================================================
-   FLASEEK Common
-   - 리셋, 레이아웃, 헤더, 카테고리 메뉴, 섹션 제목,
-     상품 카드, 버튼, 뱃지, 칩, 이미지 자리, 혜택 띠, 푸터
+   FLASEEK Common – 리셋, 레이아웃, 공통 컴포넌트
    ========================================================= */
 
 /* ---------- Reset ---------- */
@@ -9,11 +7,17 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html {
+  scroll-padding-top: var(--sp-80); /* 페이지 안 링크(#)가 고정 헤더에 가리지 않게 */
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
 
 body {
   margin: 0;
-  overflow-x: clip; /* 반응형: 가로 스크롤 방지 (hidden과 달리 sticky 헤더 유지) */
+  overflow-x: clip; /* 가로 스크롤 방지 (hidden과 달리 sticky 헤더 유지) */
   font-family: var(--font-ko);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
@@ -63,12 +67,6 @@ del { text-decoration: line-through; }
 }
 .skip-link:focus { transform: translateY(0); }
 
-/* 페이지 안 링크(#): 부드럽게 이동, 고정 헤더에 가리지 않게 */
-html { scroll-padding-top: var(--sp-80); }
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-}
-
 /* ---------- Layout ---------- */
 .inner {
   width: var(--content-width);
@@ -76,47 +74,26 @@ html { scroll-padding-top: var(--sp-80); }
   margin: 0 auto;
 }
 
-/* 상품 그리드: PC 285px × 4 + 20 × 3 = 1200px
-   (구간별 열 수는 파일 아래 Responsive 참고: 4 → 4(1fr) → 3 → 2) */
+/* 상품 그리드 (화면별 열 수는 아래 Responsive 참고) */
 .grid-4 {
   display: grid;
   grid-template-columns: repeat(4, var(--card-width));
   gap: var(--sp-20);
 }
 
-/* ---------- Typography helpers ---------- */
-
-/* ---------- Image placeholder ----------
-   .media  : 비율·모서리·잘림을 담당하는 틀 (이미지로 교체해도 유지)
-   .ph     : 이미지가 들어오기 전 회색 자리 → 나중에 <img src="" alt="">로 교체 */
+/* ---------- Image frame ---------- */
 .media {
   position: relative;
   overflow: hidden;
   background: var(--gray-bg);
 }
-.media > img,
-.media > .ph {
+.media > img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 .media--1x1 { aspect-ratio: 1 / 1; }
-.media--2x3 { aspect-ratio: 2 / 3; }
-.media--4x5 { aspect-ratio: 4 / 5; }
 .media--round { border-radius: var(--radius-sm); }
-
-.ph {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--sp-10);
-  background: var(--gray-bg);
-  color: var(--text-muted);
-  font-size: var(--fs-label);
-  line-height: var(--lh-label);
-  text-align: center;
-}
-.ph--line { background: var(--line); color: var(--text-sub); }
 
 /* ---------- Buttons ---------- */
 .btn-pill {
@@ -215,15 +192,9 @@ html { scroll-padding-top: var(--sp-80); }
   padding: var(--sp-20) 0;
 }
 
-.logo {
-  justify-self: start;
-  font-size: var(--fs-h2);
-  line-height: var(--lh-h2);
-  font-weight: var(--fw-bold);
-  letter-spacing: var(--ls-label);
-}
+.logo { justify-self: start; }
 .logo a { display: block; }
-.logo img { display: block; width: auto; height: 28px; }
+.logo img { width: auto; height: 28px; }
 
 .search {
   position: relative;
@@ -262,7 +233,7 @@ html { scroll-padding-top: var(--sp-80); }
 .util a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .util__count { font-weight: var(--fw-bold); }
 
-/* 모바일 전용 아이콘 (검색 토글, 장바구니) – 767px 이하에서만 보임 */
+/* 모바일 전용 아이콘 */
 .header__icons { display: none; }
 .icon-btn {
   position: relative;
@@ -308,7 +279,7 @@ html { scroll-padding-top: var(--sp-80); }
 .gnb__list a:hover { color: var(--brand-pink-strong); }
 .gnb__list .is-point { color: var(--brand-pink-strong); font-weight: var(--fw-bold); }
 
-/* SET 특가 강조: 별 2개는 항상 보임 (메뉴 간격은 그대로) */
+/* SET 특가 강조: 별 2개 */
 .gnb__list li:has(> .is-point) { position: relative; }
 .gnb__list li:has(> .is-point)::after,
 .gnb__list .is-point::after {
@@ -323,7 +294,7 @@ html { scroll-padding-top: var(--sp-80); }
 .gnb__list .is-point::after { top: 7px; right: -10px; }
 .gnb__list li:has(> .is-point)::after { bottom: 10px; left: -9px; width: 10px; height: 10px; }
 
-/* 반짝임: 글자 위로 빛이 2초마다 스치고 별 2개가 번갈아 커졌다 작아짐 (움직임 줄이기 사용자 제외) */
+/* 반짝임: 글자 위로 빛이 스치고 별 2개가 번갈아 커졌다 작아짐 */
 @media (prefers-reduced-motion: no-preference) {
   .gnb__list .is-point {
     background: linear-gradient(110deg, var(--brand-pink-strong) 40%, #FF9DBD 50%, var(--brand-pink-strong) 60%) 100% 0 / 300% 100%;
@@ -360,17 +331,14 @@ html { scroll-padding-top: var(--sp-80); }
 }
 
 /* ---------- Product card ---------- */
-/* 간격: 사진 15 이름 5 설명 10 정가 0 판매가 → 사진 / 이름+설명 / 가격 세 묶음 */
 .card__link {
   display: flex;
   flex-direction: column;
   height: 100%;
 }
 .card__thumb { border-radius: var(--radius-sm); }
-.card__thumb > img,
-.card__thumb > .ph { transition: transform 0.4s var(--ease); }
-.card__link:hover .card__thumb > img,
-.card__link:hover .card__thumb > .ph { transform: scale(1.03); }
+.card__thumb > img { transition: transform 0.4s var(--ease); }
+.card__link:hover .card__thumb > img { transform: scale(1.03); }
 
 .card__name {
   margin-top: var(--sp-15);
@@ -400,7 +368,6 @@ html { scroll-padding-top: var(--sp-80); }
   font-weight: var(--fw-bold);
 }
 .price__rate { color: var(--brand-pink-strong); }
-.price__check { font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: var(--fw-bold); }
 
 /* ---------- Benefit marquee ---------- */
 .benefit {
@@ -444,7 +411,6 @@ html { scroll-padding-top: var(--sp-80); }
 
 /* ---------- Footer ---------- */
 .footer {
-  /* 아래 70: 간격 변수를 늘리지 않고 기존 변수 조합(30 + 40)으로 처리 */
   padding: var(--sp-50) 0 calc(var(--sp-30) + var(--sp-40));
   background: var(--charcoal);
   color: var(--text-muted);
@@ -472,15 +438,12 @@ html { scroll-padding-top: var(--sp-80); }
   opacity: 0.8;
 }
 
-/* ---------- Mobile bottom nav (767px 이하에서만 보임) ---------- */
+/* ---------- Mobile bottom nav ---------- */
 .bottom-nav { display: none; }
 
 /* =========================================================
    Responsive
-   - PC       1240px 이상 : 위 기본값 (콘텐츠 1200, 카드 285 × 4)
-   - 작은 PC  1024~1239px : 4열 1fr
-   - 태블릿    768~1023px : 3열
-   - 모바일         767px 이하 : 2열
+   - PC 1240px 이상 / 작은 PC 1239px 이하 / 태블릿 1023px 이하 / 모바일 767px 이하
    ========================================================= */
 
 /* ---------- 작은 PC ---------- */

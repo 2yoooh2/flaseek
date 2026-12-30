@@ -1,9 +1,8 @@
 /* =========================================================
-   FLASEEK Main (PC)
-   - 히어로, SET 특가, 쿠폰 띠배너, 베스트, 체형별 후기
+   FLASEEK Main – 히어로, SET SALE, 쿠폰 띠배너, 베스트, 체형별 후기
    ========================================================= */
 
-/* ---------- AOS: 아래에서 살짝(30px)만 올라오도록 기본값(100px) 완화 ---------- */
+/* AOS: 올라오는 거리를 기본 100px → 30px로 (선택자 반복은 우선순위용) */
 [data-aos="fade-up"][data-aos="fade-up"] { transform: translate3d(0, 30px, 0); }
 
 /* =========================================================
@@ -20,7 +19,6 @@
   overflow: hidden;
 }
 
-/* 배경 이미지: 비율은 그대로, 화면이 좁으면 양옆이 가려지고 넓히면 드러남 */
 .hero__bg {
   position: absolute;
   inset: 0;
@@ -31,7 +29,6 @@
   object-fit: cover;
 }
 .hero-slide--sale .hero__bg > img { object-position: 50% 62%; }
-.hero-slide--compare .hero__bg > img { object-position: 50% 50%; }
 .hero-slide--model .hero__bg > img { object-position: 67% 50%; }
 .hero-slide--sale .hero__bg:focus-visible { outline-offset: -5px; }
 
@@ -98,22 +95,13 @@
 }
 .hero__btn { margin-top: var(--sp-40); }
 
-/* ---------- Hero controls : ● ○ ○ (사진 안 가운데 아래) ---------- */
-.hero__controls {
-  position: absolute;
+/* 도트 인디케이터 */
+.hero .hero__pagination {
   bottom: var(--sp-15);
   left: 50%;
-  z-index: 10;
   display: flex;
-  align-items: center;
-  color: var(--charcoal);
-  transform: translateX(-50%);
-}
-.hero .hero__pagination {
-  position: static;
-  display: flex;
-  align-items: center;
   width: auto;
+  transform: translateX(-50%);
   --swiper-pagination-bullet-size: 6px;
   --swiper-pagination-bullet-horizontal-gap: 5px;
   --swiper-pagination-color: var(--brand-pink-strong);
@@ -130,16 +118,15 @@
   position: absolute;
   inset: -10px -5px;
 }
-.hero .swiper-pagination-bullet:focus-visible { outline-color: var(--charcoal); }
 
 /* =========================================================
-   SET 특가 – 카드 8개 (1240px 이상 4열 / 768~1239px 3열 / 모바일 2열)
+   SET SALE
    ========================================================= */
 .set-sale__grid { row-gap: var(--sp-50); }
-.set-sale__more { display: none; } /* 모바일에서만 보임 */
+.set-sale__more { display: none; } /* 모바일 전용 */
 
 /* =========================================================
-   쿠폰 띠배너 (SET 특가와 베스트 사이)
+   쿠폰 띠배너
    ========================================================= */
 .coupon-band {
   overflow: hidden; /* 꽃잎 장식이 띠 밖으로 나가지 않게 */
@@ -149,10 +136,9 @@
   position: relative;
   display: flex;
   align-items: center;
-  justify-content: center; /* 글과 버튼을 가운데 한 묶음으로 */
+  justify-content: center;
   gap: var(--sp-60);
-  padding-top: var(--sp-50);
-  padding-bottom: var(--sp-50);
+  padding-block: var(--sp-50);
 }
 .coupon-band__text,
 .coupon-band .btn-pill { position: relative; }
@@ -185,7 +171,7 @@
 }
 
 /* =========================================================
-   베스트 – 탭
+   베스트
    ========================================================= */
 .tabs {
   display: flex;
@@ -216,15 +202,10 @@
   background: var(--charcoal);
 }
 
-/* 베스트 6개: PC·작은 PC·태블릿 3열 × 2줄 (모바일 2열 × 3줄)
-   PC 카드 폭 (1200 - 20 × 2) / 3 ≈ 387px */
 .best__grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--sp-50) var(--sp-30); /* 상하 · 좌우 */
+  gap: var(--sp-50) var(--sp-30);
 }
-
-/* 탭에서 숨긴 카드는 항상 숨김 */
-.best__grid [hidden] { display: none; }
 
 /* =========================================================
    체형별 후기
@@ -284,7 +265,6 @@
 
 /* =========================================================
    Responsive
-   - 작은 PC 1239px 이하 / 태블릿 1023px 이하 / 모바일 767px 이하
    ========================================================= */
 
 /* ---------- 작은 PC ---------- */
@@ -294,7 +274,6 @@
 
 /* ---------- 태블릿 ---------- */
 @media (max-width: 1023px) {
-  /* Hero */
   .hero { height: 560px; }
   /* 슬라이드 2·3 글자: 오른쪽 기준 %로 배치해 화면이 넓어져도 사진 속 다리를 따라감 */
   .hero__inner {
@@ -334,9 +313,7 @@
   }
   .hero__label { letter-spacing: var(--ls-label); }
   .hero__label::before { width: 15px; margin-right: var(--sp-5); }
-  .hero__inner {
-    position: static;
-  }
+  .hero__inner { position: static; }
   /* 슬라이드 3: 무릎 높이에 배치 (제목 끝이 무릎에 살짝 겹침) */
   .hero-slide--model .hero__inner {
     justify-content: flex-end;
@@ -382,8 +359,7 @@
     flex-direction: column;
     align-items: flex-start;
     gap: var(--sp-15);
-    padding-top: var(--sp-40);
-    padding-bottom: var(--sp-40);
+    padding-block: var(--sp-40);
   }
   .coupon-band__petal { right: -20px; width: 180px; }
 
@@ -407,7 +383,7 @@
   .review-card__photos .media { width: 70px; }
 }
 
-/* ---------- 작은 폰 (380px 미만) : 히어로 제목이 다리와 겹치지 않게 30 / 38 ---------- */
+/* ---------- 작은 폰: 히어로 제목이 다리와 겹치지 않게 ---------- */
 @media (max-width: 379px) {
   .hero-slide--compare .hero__title {
     font-size: 1.875rem;
